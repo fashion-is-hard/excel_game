@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>업무시트</title>
+  <link rel="icon" type="image/png" href="./src/favicon.png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <div class="workbook">
+    <header class="workbook-header">
+      <img
+        class="workbook-icon"
+        src="./src/icon.png"
+        width="36"
+        height="36"
+        alt=""
+      >
+
+      <div class="workbook-heading">
+        <h1>업무시트</h1>
+
+        <div class="workbook-menu">
+          <span>파일</span>
+          <span>수정</span>
+          <span>보기</span>
+          <span>삽입</span>
+          <span>서식</span>
+          <span>데이터</span>
+          <span>도구</span>
+          <span>확장 프로그램</span>
+          <span>도움말</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="workbook-main">
+      <section
+        id="sudoku-sheet"
+        class="worksheet"
+        role="tabpanel"
+        aria-labelledby="sudoku-tab"
+      >
+        <div class="cell-bar">
+          <label for="sudoku-address">셀</label>
+          <input id="sudoku-address" class="cell-address" value="A1" readonly>
+          <img
+            class="formula-icon"
+            src="./src/formula.svg"
+            width="16"
+            height="16"
+            alt=""
+          >
+          <output class="cell-value" aria-label="셀 값 또는 채점 결과"></output>
+        </div>
+
+        <div class="grid-scroll">
+          <table id="sudoku-grid" class="sheet-grid" aria-label="구역 배정표">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section
+        id="mines-sheet"
+        class="worksheet"
+        role="tabpanel"
+        aria-labelledby="mines-tab"
+        hidden
+      >
+        <div class="cell-bar">
+          <label for="mines-address">셀</label>
+          <input id="mines-address" class="cell-address" value="A1" readonly>
+          <img
+            class="formula-icon"
+            src="./src/formula.svg"
+            width="16"
+            height="16"
+            alt=""
+          >
+          <output class="cell-value" aria-label="셀 값 또는 점검 결과"></output>
+        </div>
+
+        <div class="grid-scroll">
+          <table id="mines-grid" class="sheet-grid" aria-label="구역 점검표">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section
+        id="guide-sheet"
+        class="worksheet"
+        role="tabpanel"
+        aria-labelledby="guide-tab"
+        hidden
+      >
+        <div class="grid-scroll guide-scroll">
+          <table class="sheet-grid guide-grid" aria-label="게임 이용 안내">
+            <thead>
+              <tr>
+                <th scope="col">시트</th>
+                <th scope="col">이용 방법</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">스도쿠</th>
+                <td>
+                  빈칸에 1~9를 입력하면 1%~9%로 표시됩니다.
+                  각 행, 열, 3×3 구역에 같은 숫자가 한 번씩만 들어가야 합니다.
+                  <kbd>Shift</kbd> + <kbd>Enter</kbd>를 누르면
+                  상단 셀 값 표시줄에서 채점 결과를 확인할 수 있습니다.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">지뢰찾기</th>
+                <td>
+                  회색 금액을 클릭해 칸을 엽니다.
+                  검은색 ₩100,000은 주변 지뢰 1개, ₩200,000은 2개를 뜻합니다.
+                  금액이 그대로 검은색으로 바뀌면 주변 지뢰가 0개입니다.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">지뢰 표시</th>
+                <td>
+                  의심되는 칸을 우클릭하면 #N/A로 표시되고,
+                  다시 우클릭하면 표시가 해제됩니다.
+                  지뢰를 열면 모든 지뢰가 파란색 #ERROR!로 표시됩니다.
+                  지뢰를 제외한 모든 칸을 열면 상단 표시줄에 완료 메시지가 나옵니다.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="workbook-footer">
+      <div class="sheet-tabs" role="tablist" aria-label="시트">
+        <button
+          id="sudoku-tab"
+          class="sheet-tab"
+          type="button"
+          role="tab"
+          aria-controls="sudoku-sheet"
+          aria-selected="true"
+        >
+          스도쿠
+        </button>
+        <button
+          id="mines-tab"
+          class="sheet-tab"
+          type="button"
+          role="tab"
+          aria-controls="mines-sheet"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          지뢰찾기
+        </button>
+        <button
+          id="guide-tab"
+          class="sheet-tab"
+          type="button"
+          role="tab"
+          aria-controls="guide-sheet"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          이용 안내
+        </button>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
